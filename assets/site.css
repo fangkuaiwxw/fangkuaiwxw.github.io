@@ -287,6 +287,10 @@ th { font-weight: 620; }
 .admin-stats a { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--line); border-radius: 6px; padding: 15px; }
 .admin-stats a:hover { background: var(--surface); }
 .admin-stats strong { font-size: 1.65rem; font-weight: 650; }
+.publish-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 24px; }
+.publish-status { min-width: 0; margin: 0; font-size: .9rem; color: var(--muted); }
+.publish-form[data-publish-state="failed"] .publish-status { color: var(--accent-text); }
+.publish-form button:disabled { cursor: wait; opacity: .7; }
 .admin-recent { display: grid; list-style: none; margin: 10px 0; padding: 0; }
 .admin-recent li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--line); padding: 9px 0; }
 .login-main { width: min(510px, 100%); margin-block: 8vh; }

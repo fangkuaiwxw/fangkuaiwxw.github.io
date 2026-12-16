@@ -1,3 +1,34 @@
+const publishForm = document.querySelector('[data-publish-state]');
+if (publishForm?.dataset.publishState === 'running') {
+    const button = publishForm.querySelector('button');
+    const status = publishForm.querySelector('[role="status"]');
+    const link = publishForm.querySelector('a');
+    const checkStatus = async () => {
+        try {
+            const response = await fetch(publishForm.action, { cache: 'no-store', redirect: 'manual' });
+            if (response.type === 'opaqueredirect') {
+                location.assign('/admin/login');
+                return;
+            }
+            if (!response.ok)
+                throw new Error('状态暂时不可用');
+            const { state, message } = await response.json();
+            publishForm.dataset.publishState = state;
+            status.textContent = message;
+            if (state !== 'running') {
+                button.disabled = false;
+                button.textContent = '发布到网站';
+                link.hidden = state !== 'pushed' && state !== 'unchanged';
+                return;
+            }
+        }
+        catch {
+            status.textContent = '暂时无法读取发布状态，正在重试…';
+        }
+        window.setTimeout(checkStatus, 1200);
+    };
+    void checkStatus();
+}
 const search = document.querySelector('[data-search]');
 if (search) {
     const clear = document.querySelector('[data-clear-search]');
