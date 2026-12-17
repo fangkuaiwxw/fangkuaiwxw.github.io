@@ -30,7 +30,7 @@
   --gutter: clamp(32px, 4.36vw, 72px);
   --page-max: 1728px;
   --sans: Inter, MiSans, 'Noto Sans SC Variable', 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', system-ui, sans-serif;
-  --mono: 'IBM Plex Mono', 'Cascadia Code', Consolas, monospace;
+  --mono: Consolas, 'Cascadia Code', 'JetBrains Mono', 'Noto Sans SC Variable', 'Microsoft YaHei', monospace;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--background); }
