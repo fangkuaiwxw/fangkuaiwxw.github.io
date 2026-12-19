@@ -31,6 +31,7 @@
   --page-max: 1728px;
   --sans: Inter, MiSans, 'Noto Sans SC Variable', 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', system-ui, sans-serif;
   --mono: 'Lucida Console', 'Noto Sans SC Variable', 'Microsoft YaHei', monospace;
+  --code-mono: SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', ui-monospace, monospace;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--background); }
@@ -240,10 +241,10 @@ svg { display: block; flex-shrink: 0; width: 1em; height: 1em; }
 .code-toolbar button { background: transparent; border: 1px solid var(--line); border-radius: 4px; min-height: 30px; padding: 2px 7px; }
 .code-toolbar button:hover { background: var(--hover); }
 .code-block pre { margin: 0; padding: .8em 1em; overflow-x: auto; overscroll-behavior-inline: contain; tab-size: 2; line-height: 1.65; }
+.prose .code-block pre code { font-family: var(--code-mono); }
 .hljs-comment, .hljs-quote { color: var(--muted); font-style: italic; }
 .hljs-keyword, .hljs-built_in, .hljs-selector-tag, .hljs-meta { color: var(--accent-text); }
 .hljs-string, .hljs-number, .hljs-literal, .hljs-attr { color: color-mix(in srgb, var(--text), white 36%); }
-.hljs-title, .hljs-function, .hljs-type { font-weight: 650; }
 .table-scroll, .katex-display { overflow: auto; max-width: 100%; overscroll-behavior-inline: contain; }
 .katex-error { color: var(--accent-text); }
 .katex-display { padding-block: .45em; margin-block: .8em; }
