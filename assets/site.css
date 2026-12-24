@@ -432,7 +432,7 @@ textarea { resize: vertical; }
 .game-section h2, .game-section p { margin: 0; }
 .game-section h2 { font-size: 1.15rem; }
 .game-section p { color: var(--muted); font-size: .9rem; }
-.chuni-page { max-width: 1000px; }
+.chuni-page { max-width: 1000px; margin-inline: auto; }
 .chuni-stats { display: flex; flex-wrap: wrap; column-gap: clamp(24px, 5vw, 72px); row-gap: 12px; padding: 12px 0; margin: 0; border-block: 1px solid var(--line); }
 .chuni-stats dt, .chuni-method, .chuni-song span, .chuni-source { color: var(--muted); font-size: .88rem; }
 .chuni-stats dd { margin: 0; font-size: clamp(1.2rem, 3vw, 1.65rem); font-variant-numeric: tabular-nums; }
