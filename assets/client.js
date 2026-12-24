@@ -178,8 +178,16 @@ if (coverToggle) {
             image.loading = 'lazy';
             image.decoding = 'async';
             image.referrerPolicy = 'no-referrer';
-            image.addEventListener('error', () => image.remove(), { once: true });
-            image.src = cover.dataset.coverSrc;
+            const source = cover.dataset.coverSrc;
+            const jacket = source.match(/^https:\/\/image\.chunisupport\.net(\/jackets\/chunithm\/[a-f0-9]{16}\.webp)$/)?.[1];
+            const preferred = jacket ? 'https://reiwa.f5.si' + jacket : source;
+            image.addEventListener('error', () => {
+                if (image.src === preferred && preferred !== source)
+                    image.src = source;
+                else
+                    image.remove();
+            });
+            image.src = preferred;
             cover.append(image);
         }
     }
