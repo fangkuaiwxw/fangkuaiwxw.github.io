@@ -29,6 +29,54 @@ if (publishForm?.dataset.publishState === 'running') {
     };
     void checkStatus();
 }
+const chuniImport = document.querySelector('[data-chuni-import]');
+if (chuniImport) {
+    const picker = chuniImport.querySelector('input[type="file"]');
+    const submit = chuniImport.querySelector('button');
+    const status = chuniImport.querySelector('[role="status"]');
+    const token = chuniImport.querySelector('input[name="_csrf"]').value;
+    submit.disabled = false;
+    chuniImport.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const file = picker.files?.[0];
+        if (!file || submit.disabled)
+            return;
+        status.hidden = false;
+        if (file.size > 16 * 1024 * 1024) {
+            status.className = 'form-error';
+            status.textContent = '文件超过 16 MB。';
+            return;
+        }
+        submit.disabled = true;
+        status.className = 'field-help';
+        status.textContent = '正在导入并计算 B30…';
+        try {
+            const response = await fetch(chuniImport.action, {
+                method: 'POST', body: file,
+                headers: { 'Content-Type': 'application/octet-stream', 'X-CSRF-Token': token },
+            });
+            if (response.status === 403)
+                throw new Error('登录或校验已过期，请刷新页面后重试。');
+            if (response.status === 413)
+                throw new Error('文件超过 16 MB。');
+            const { message } = await response.json();
+            if (!response.ok)
+                throw new Error(message);
+            status.className = 'form-success';
+            status.textContent = message;
+            document.querySelector('[data-chuni-previous]')?.remove();
+            chuniImport.reset();
+        }
+        catch (error) {
+            status.className = 'form-error';
+            status.textContent = error instanceof Error && !(error instanceof TypeError || error instanceof SyntaxError)
+                ? error.message : '导入请求失败，请检查本地后台是否在运行。';
+        }
+        finally {
+            submit.disabled = false;
+        }
+    });
+}
 const search = document.querySelector('[data-search]');
 if (search) {
     const clear = document.querySelector('[data-clear-search]');
@@ -106,6 +154,47 @@ document.querySelectorAll('[data-fallback-image]').forEach((image) => {
         hideBrokenImage();
     image.addEventListener('error', hideBrokenImage, { once: true });
 });
+const coverToggle = document.querySelector('[data-chuni-cover-toggle]');
+if (coverToggle) {
+    const storageKey = 'fangkuaiw.chunithm.showCovers';
+    const ranking = document.querySelector('#chuni-scores');
+    const covers = ranking.querySelectorAll('[data-cover-src]');
+    let showCovers = true;
+    try {
+        showCovers = localStorage.getItem(storageKey) !== 'false';
+    }
+    catch { /* Storage may be unavailable. */ }
+    function displayCovers() {
+        ranking.classList.toggle('without-covers', !showCovers);
+        for (const cover of covers) {
+            if (!showCovers) {
+                cover.querySelector('img')?.remove();
+                continue;
+            }
+            const image = document.createElement('img');
+            image.alt = '';
+            image.width = 32;
+            image.height = 32;
+            image.loading = 'lazy';
+            image.decoding = 'async';
+            image.referrerPolicy = 'no-referrer';
+            image.addEventListener('error', () => image.remove(), { once: true });
+            image.src = cover.dataset.coverSrc;
+            cover.append(image);
+        }
+    }
+    coverToggle.checked = showCovers;
+    coverToggle.closest('label').hidden = false;
+    displayCovers();
+    coverToggle.addEventListener('change', () => {
+        showCovers = coverToggle.checked;
+        try {
+            localStorage.setItem(storageKey, String(showCovers));
+        }
+        catch { /* The switch still works on this page. */ }
+        displayCovers();
+    });
+}
 document.querySelectorAll('.prose').forEach((prose) => {
     const formulas = Array.from(prose.querySelectorAll('.katex:not(.katex-display > .katex)'))
         .filter((formula) => !formula.closest('.table-scroll'));

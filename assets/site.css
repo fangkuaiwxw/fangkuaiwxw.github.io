@@ -426,3 +426,32 @@ textarea { resize: vertical; }
   .mascot:hover { transform: translateX(-50%); }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+.game-sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 256px), 1fr)); gap: 12px; margin-bottom: 26px; }
+.game-section { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 6px; }
+.game-section:hover { background: var(--surface); }
+.game-section h2, .game-section p { margin: 0; }
+.game-section h2 { font-size: 1.15rem; }
+.game-section p { color: var(--muted); font-size: .9rem; }
+.chuni-page { max-width: 1000px; }
+.chuni-stats { display: flex; flex-wrap: wrap; column-gap: clamp(24px, 5vw, 72px); row-gap: 12px; padding: 12px 0; margin: 0; border-block: 1px solid var(--line); }
+.chuni-stats dt, .chuni-method, .chuni-song span, .chuni-source { color: var(--muted); font-size: .88rem; }
+.chuni-stats dd { margin: 0; font-size: clamp(1.2rem, 3vw, 1.65rem); font-variant-numeric: tabular-nums; }
+.chuni-stats dd time { font-size: .92rem; }
+.chuni-section { margin: 26px 0; }
+.chuni-ranking { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 0 20px; margin: 12px 0 0; padding: 0; list-style: none; }
+.chuni-score { display: grid; grid-template-columns: 2ch 32px minmax(0, 1fr) 9ch 5ch; align-items: center; gap: 9px; padding: 8px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.chuni-rank { color: var(--muted); font-size: .82rem; }
+.chuni-cover { position: relative; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 4px; background: var(--surface); color: var(--muted); }
+.chuni-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.chuni-cover-switch { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; color: var(--muted); font-size: .88rem; cursor: pointer; }
+.chuni-cover-switch input { accent-color: var(--accent); }
+.chuni-ranking.without-covers .chuni-score { grid-template-columns: 2ch minmax(0, 1fr) 9ch 5ch; }
+.chuni-ranking.without-covers .chuni-cover { display: none; }
+.chuni-song h3 { margin: 0; font-size: .95rem; line-height: 1.35; font-weight: 600; overflow-wrap: anywhere; }
+.chuni-song span { font-size: .76rem; }
+.chuni-points, .chuni-rating { text-align: right; font-size: .86rem; }
+.chuni-rating { color: var(--accent-text); }
+.chuni-history { max-width: 620px; border-collapse: collapse; width: 100%; margin-top: 12px; text-align: left; font-size: .88rem; font-variant-numeric: tabular-nums; }
+.chuni-history :is(th, td) { padding: 7px 8px 7px 0; border-bottom: 1px solid var(--line); }
+.chuni-history :is(th, td):not(:first-child) { text-align: right; }
+.chuni-source a { text-decoration: underline; text-underline-offset: .15em; }
